@@ -8,7 +8,7 @@
 // Checks:
 //   - SKILL.md exists and has YAML frontmatter with name + description
 //   - name: 1-64 chars, [a-z0-9-], no leading/trailing/double hyphen, == folder
-//   - description: 1-1024 chars, mentions TubeLab (routing convention, warning)
+//   - description: 1-1024 chars, mentions TubeLab or the YouTube Data API (routing convention, warning)
 //   - unquoted top-level values strict YAML would reject (": ", " #", leading indicator)
 //   - metadata (if present) is a flat string map
 //   - SKILL.md body < 500 lines
@@ -17,7 +17,7 @@
 //   - description under 500 chars (warning): it is loaded for every skill in every chat
 //   - no skill has PROMPT.md / assets/ / references/ (SKILL.md is self-contained; the API reference lives
 //     at https://tubelab.net/docs/skill.md)
-//   - workflow skills (everything except tubelab-mcp) have an "## Output Format" section with the
+//   - workflow skills (everything except the data layers tubelab-mcp and youtube-data-api) have an "## Output Format" section with the
 //     artifact layout inline
 //   - workflow skills (warnings): at most 650 words of instruction (frontmatter and prose, fenced blocks not
 //     counted), description under 40 words
@@ -28,7 +28,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILLS_DIR = join(ROOT, 'skills');
-const DATA_SKILLS = new Set(['tubelab-mcp']);
+const DATA_SKILLS = new Set(['tubelab-mcp', 'youtube-data-api']);
 
 const only = process.argv.slice(2);
 const errors = [];
@@ -119,7 +119,7 @@ function validateSkill(name) {
   else {
     if (fm.description.length > 1024) errors.push(`${file}: description exceeds 1024 chars (${fm.description.length})`);
     if (fm.description.length > 500) warnings.push(`${file}: description is ${fm.description.length} chars, aim under 500 (it is loaded for every skill in every chat)`);
-    if (!/tubelab/i.test(fm.description)) warnings.push(`${file}: description should say it requires the TubeLab MCP (routing convention)`);
+    if (!/tubelab|youtube data api/i.test(fm.description)) warnings.push(`${file}: description should say it requires the TubeLab MCP or the YouTube Data API MCP (routing convention)`);
   }
   if (fm.compatibility && fm.compatibility.length > 500) errors.push(`${file}: compatibility exceeds 500 chars`);
   if (fm.metadata && typeof fm.metadata === 'object') {

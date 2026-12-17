@@ -3,6 +3,17 @@
     "tubelab": {
       "type": "http",
       "url": "https://public-api.tubelab.net/mcp"
+    },
+    "youtube": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kirbah/mcp-youtube"
+      ],
+      "env": {
+        "YOUTUBE_API_KEY": "${YOUTUBE_API_KEY}"
+      }
     }
   }
 }
