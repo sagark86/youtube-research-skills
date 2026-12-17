@@ -25,6 +25,19 @@ This repository is a set of Agent Skills for YouTube research on top of the Tube
 | Watch a niche, which channels broke out since last run, scheduled digest | `niche-watchlist` |
 | How do TubeLab tools work, which filter, credits, REST | `tubelab-mcp` |
 
+## Free path: no TubeLab, only the YouTube Data API
+
+When TubeLab is not connected but the free `youtube` MCP (`@kirbah/mcp-youtube`, a free Google API key) is, use these instead. They follow `youtube-data-api` for setup, quota and the outlier math, and they skip rules 1 and 2 below, which name TubeLab filters.
+
+| The user asks | Load |
+|---|---|
+| Find a niche, faceless or Shorts niche ideas, for free | `niche-finder-free` |
+| What is working or blowing up in X right now, outlier videos or Shorts, for free | `outlier-finder-free` |
+| Is X worth entering, score or compare niches, for free | `niche-validator-free` |
+| How the free YouTube MCP works, quota, setup, running another skill without TubeLab | `youtube-data-api` |
+
+Other skills can run on the free server with the mapping at the end of `youtube-data-api`. Fields only TubeLab has are written as "not available on the free API".
+
 Ordered chains for common jobs live in `playbooks/` (run the whole agency, launch a faceless channel, monthly client report).
 
 ## Roles (Claude Code agents)
@@ -62,6 +75,7 @@ The plugin ships six agents in `agents/`, one per role. Each loads the skills be
 - Grok Bot: ask the Bot to add the MCP server by URL, then paste or point it at a `SKILL.md` and ask it to save it as a skill; Grok Build: `/mcps` modal, skills in `.grok/skills/` or `~/.grok/skills/`.
 - Cursor, others: API key as `Authorization: Bearer <key>` (Pro plan). Setup: https://tubelab.net/docs/api/mcp-server
 - No MCP: the REST reference at https://tubelab.net/docs/skill.md.
+- Free path: the `youtube` server in `.mcp.json` runs `npx -y @kirbah/mcp-youtube` and reads `YOUTUBE_API_KEY` from the environment. Setup for other clients is in `skills/youtube-data-api/SKILL.md`.
 
 ## Repo conventions for contributors
 

@@ -68,6 +68,24 @@ Connect the TubeLab MCP once in your client: `https://public-api.tubelab.net/mcp
 
 Setup guides per client: [tubelab.net/docs/api/mcp-server](https://tubelab.net/docs/api/mcp-server). The MCP is included from the Starter plan. Searches and niche analyses cost credits (channels 5, sponsors 5, niche analysis 5, outliers 2, trending formats 1); channel, video, transcript and comment reads are free.
 
+## Free path: no TubeLab
+
+If you do not want to pay for TubeLab, three skills run on the free YouTube Data API through the community MCP server [`@kirbah/mcp-youtube`](https://github.com/kirbah/mcp-youtube): `niche-finder-free`, `outlier-finder-free` and `niche-validator-free`. They work out views per subscriber and Shorts versus long-form themselves from public numbers. They lose what only TubeLab has: search by channel size or age, revenue and audience estimates, niche growth and title formulas.
+
+1. Create a free API key: Google Cloud Console, new project, enable **YouTube Data API v3**, then **Credentials > Create credentials > API key**. No billing is needed. The key gives 10,000 units a day, enough for about five to fifteen skill runs.
+2. Install Node.js 22 or newer.
+3. Connect the server:
+   - Claude Code: set `YOUTUBE_API_KEY` in your environment and install the plugin (its `.mcp.json` registers the `youtube` server), or run `claude mcp add youtube -e YOUTUBE_API_KEY=your-key -- npx -y @kirbah/mcp-youtube`.
+   - Claude Desktop: add the server to `claude_desktop_config.json` (Settings > Developer > Edit Config), then restart:
+
+     ```json
+     { "mcpServers": { "youtube": { "command": "npx", "args": ["-y", "@kirbah/mcp-youtube"], "env": { "YOUTUBE_API_KEY": "your key here" } } } }
+     ```
+
+4. Upload `youtube-data-api` with the free skills you want, and ask: "Find faceless Shorts niche ideas for free".
+
+Quota, outlier math and what is lost are in [`youtube-data-api`](skills/youtube-data-api/).
+
 ## Available Skills
 
 ### 🔭 Niche scout
